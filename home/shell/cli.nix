@@ -23,6 +23,7 @@
     mprocs
     kondo
     gh
+    forgejo-cli
     sops
     age
     ssh-to-age

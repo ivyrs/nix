@@ -15,10 +15,10 @@ in
 
   home.packages = [
     inputs.albedo.packages.${pkgs.stdenv.hostPlatform.system}.default
-    # unstable.opencode
-    # (unstable.callPackage ../../pkgs/t3-code-nightly.nix { })
-    # unstable.claude-code
-    # unstable.codex
+    (unstable.callPackage ../../pkgs/t3-code-nightly.nix { })
+    unstable.claude-code
+    unstable.codex
+    unstable.antigravity-cli
     # (pkgs.callPackage ../../pkgs/polytoken.nix { })
   ];
 

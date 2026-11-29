@@ -1,4 +1,5 @@
 {
+  inputs,
   metadata,
   pkgs,
   ...
@@ -8,6 +9,11 @@
     ./delta.nix
     ./lazygit.nix
     ./signing.nix
+  ];
+
+  # Tangled CLI
+  home.packages = [
+    inputs.tg.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   programs.git = {

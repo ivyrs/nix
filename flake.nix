@@ -39,9 +39,13 @@
     albedo.url = "git+https://tangled.org/okami.mom/albedo";
     hermes-agent.url = "github:NousResearch/hermes-agent";
 
-    # Local development input; flake.lock pins the reviewed Lark checkpoint.
-    # Replace with a published URL when this should work on other machines.
-    lark.url = "git+file:///home/ivy/projects/code/lark?ref=main";
+    # Tangled CLI (gh analogue)
+    tg = {
+      url = "git+https://tangled.org/aly.codes/tg";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    lark.url = "git+https://tangled.org/ivyro.se/lark";
 
     # nokkvi.url = "github:f-o-o-g-s/nokkvi";
 
