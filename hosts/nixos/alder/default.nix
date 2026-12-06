@@ -106,6 +106,7 @@
     icloud-username.owner = metadata.user.username;
     icloud-password.owner = metadata.user.username;
     ivy-soju-pass.owner = metadata.user.username;
+    miniflux-api-key.owner = metadata.user.username;
   };
 
   services.usbmuxd.enable = true;
