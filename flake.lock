@@ -356,11 +356,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1795953801,
-        "narHash": "sha256-9Azc+rFg5jBa9i/CoffMmntA1lO79iWgkhEtK4VPSKU=",
+        "lastModified": 1796589474,
+        "narHash": "sha256-gpDtgnwPdf2ur2kRGh0Lif//oMPeVW4CGRr39Tnk7QE=",
         "ref": "refs/heads/main",
-        "rev": "9dad1df826093b5754cdb054d0aab8cee9e9cd42",
-        "revCount": 11,
+        "rev": "a8755844ed695cfb4ed89783e6f92fe61224ca13",
+        "revCount": 18,
         "type": "git",
         "url": "https://tangled.org/ivyro.se/lark"
       },

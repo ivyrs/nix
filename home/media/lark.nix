@@ -14,13 +14,26 @@ in
   services.lark = {
     enable = true;
     package = larkPackage;
-    # Keep the existing handwritten config.toml untouched for comparison/rollback.
-    settingsPath = "lark/nix.toml";
-    # Create this private runtime file separately. Never put its contents in Nix.
+    # replace with sops
     environmentFile = "${config.xdg.configHome}/lark/environment";
     settings = {
       output = "default";
+      # Mirrors the plugins from the handwritten ~/.config/lark/config.toml,
+      # using the packaged launchers instead of the dev checkout's scripts.
       plugin = [
+        {
+          name = "local";
+          enabled = true;
+          exec = [ "${larkPackage}/bin/lark-source-local" ];
+          config = {
+            music_dir = "~/media/music";
+          };
+        }
+        {
+          name = "mpris";
+          enabled = true;
+          exec = [ "${larkPackage}/bin/lark-frontend-mpris" ];
+        }
         {
           name = "navidrome";
           enabled = true;
@@ -29,6 +42,16 @@ in
             url = "https://music.moose-amberjack.ts.net";
             username = "ivy";
             password_env = "NAVIDROME_PASSWORD";
+          };
+        }
+
+        {
+          name = "teal";
+          enabled = true;
+          exec = [ "${larkPackage}/bin/lark-frontend-teal" ];
+          config = {
+            identifier = "ivyro.se";
+            password_env = "TEAL_APP_PASSWORD";
           };
         }
         {
