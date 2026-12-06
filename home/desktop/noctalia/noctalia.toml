@@ -267,8 +267,7 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@WL-1", "lock
 enabled = true
 
 [notification]
-# Mako owns org.freedesktop.Notifications. Noctalia keeps internal shell toasts.
-enable_daemon = false
+enable_daemon = true
 filter_order = [ "filter" ]
 history_retention_hours = 1
 

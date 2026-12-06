@@ -19,6 +19,7 @@
     ./noctalia
     ./helium.nix
     ./otter
+    ./vicinae.nix
     ./fsel
   ];
 }

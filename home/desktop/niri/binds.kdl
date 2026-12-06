@@ -13,17 +13,17 @@ binds {
 
     Mod+N hotkey-overlay-title="open control center" { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+Tab hotkey-overlay-title="open window switcher" { spawn-sh "noctalia msg window-switcher"; }
-    Mod+Shift+N hotkey-overlay-title="toggle do not disturb" { spawn "makoctl" "mode" "-t" "do-not-disturb"; }
-    Mod+BackSpace hotkey-overlay-title="dismiss notification" { spawn "makoctl" "dismiss"; }
-    Mod+Shift+BackSpace hotkey-overlay-title="dismiss all notifications" { spawn "makoctl" "dismiss" "--all"; }
-    Mod+Ctrl+N hotkey-overlay-title="recall last notification" { spawn "makoctl" "restore"; }
+    Mod+Shift+N hotkey-overlay-title="toggle do not disturb" { spawn "noctalia" "msg" "notification-dnd-toggle"; }
+    Mod+BackSpace hotkey-overlay-title="dismiss active notifications" { spawn "noctalia" "msg" "notification-clear-active"; }
+    Mod+Shift+BackSpace hotkey-overlay-title="dismiss all notifications" { spawn "noctalia" "msg" "notification-clear-active"; }
+    Mod+Ctrl+N hotkey-overlay-title="open notification history" { spawn "noctalia" "msg" "panel-open" "control-center" "notifications"; }
 
     // ── launchers ─────────────────────────────────────────────
     Mod+Slash hotkey-overlay-title="open command center" {
         spawn "otter-prompt";
     }
-    Mod+D hotkey-overlay-title="open app launcher" {
-        spawn "ghostty" "--gtk-single-instance=false" "--class=rs.ivy.launcher" "-e" "fsel" "-d" "-r";
+    Mod+D repeat=false hotkey-overlay-title="open Vicinae" {
+        spawn "vicinae" "toggle";
     }
 
     Mod+Ctrl+V hotkey-overlay-title="open clipboard history" { spawn "fsel-clipboard"; }

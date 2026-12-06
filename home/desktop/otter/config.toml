@@ -138,12 +138,12 @@ cmd = "desktop-lock"
 [[modules]]
 description = "toggle do not disturb"
 prefix = "dnd"
-cmd = "makoctl mode -t do-not-disturb"
+cmd = "noctalia msg notification-dnd-toggle"
 
 [[modules]]
-description = "recall last notification"
+description = "notification history"
 prefix = "notif"
-cmd = "makoctl restore"
+cmd = "noctalia msg panel-open control-center notifications"
 
 [[modules]]
 description = "run a shell command"

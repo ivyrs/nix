@@ -16,6 +16,7 @@
 
   niri = ./desktop/niri;
   ghostty = ./desktop/ghostty.nix;
+  vicinae = ./desktop/vicinae.nix;
   lock = ./desktop/lock.nix;
   notifications = ./desktop/notifications.nix;
   noctalia = {
@@ -41,6 +42,7 @@
       ./desktop/notifications.nix
       ./desktop/noctalia
       ./desktop/ghostty.nix
+      ./desktop/vicinae.nix
     ];
   };
 }

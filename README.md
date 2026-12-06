@@ -27,6 +27,12 @@ decommissioned rather than migrated.
 - `just fmt` formats the configuration.
 - `just update` explicitly updates the flake lock.
 
+Direnv loads the flake dev shell (`just` and `nil`) when entering this checkout.
+After activating the Home Manager configuration and opening a new shell, run
+`direnv allow` once here. nix-direnv caches the environment; `.direnv/` stays
+untracked. Review and allow `.envrc` changes explicitly. Without direnv, use
+`nix develop` instead.
+
 Build and switch require `nh`; the configured hosts install it after initial
 activation. Initial macOS bootstrap still requires an existing Nix installation
 and nix-darwin's bootstrap procedure, explicitly selecting `#aspen`.
@@ -64,6 +70,18 @@ The output name is a profile label, not a required hostname. Adjust `home/ssh.ni
 if the account's actual home directory differs. The existing `just build` and
 `just switch` recipes remain system-only.
 
+## Launchers
+
+`Mod+D` toggles Vicinae, installed from the existing pinned unstable Nixpkgs.
+Home Manager starts its server with `graphical-session.target`; Niri only toggles
+it, so there is no duplicate startup process. Check it with
+`systemctl --user status vicinae` or `journalctl --user -u vicinae`.
+
+Otter remains on `Mod+/` with its custom commands and TUI tools. fsel stays
+available through Otter, and `Mod+Ctrl+V` still opens the existing clipboard
+history. Noctalia and swaylock/swayidle are unchanged. No extensions are installed
+automatically; browse them in Vicinae and review their permissions before use.
+
 ## Screen locking
 
 Linux desktops use swaylock and swayidle independently of Noctalia. `Super+Alt+L`
@@ -97,23 +115,24 @@ Noctalia's media widget is separate and unchanged.
 
 ## Notifications
 
-Mako handles application notifications, with Gruvbox popups at the top right.
-Normal popups default to seven seconds; critical notifications default to staying
-until dismissed. History is kept in memory, capped at 50 entries, and lost when
-Mako exits. Existing Noctalia history is not migrated or deleted. Claude sender
-names `claude`, `Claude`, and `Claude Code` expire after seven seconds and are
-excluded from history (Mako uses exact sender names, not substring matching).
+Noctalia owns application notifications, do-not-disturb, and notification history.
+Otter remains the command interface; swaylock/swayidle still own screen locking.
+The Claude notification filter in Noctalia keeps matching notifications out of history.
 
-- `Mod+Shift+N` / Otter `dnd`: toggle do not disturb (hides all popups).
-- `Mod+BackSpace`: dismiss; `Mod+Shift+BackSpace`: dismiss all.
-- `Mod+Ctrl+N` / Otter `notif`: recall the last notification.
-- Left click invokes the default action; right click dismisses.
+- `Mod+Shift+N` / Otter `dnd`: toggle Noctalia do-not-disturb.
+- `Mod+BackSpace` / `Mod+Shift+BackSpace`: dismiss all active popups without clearing history.
+- `Mod+Ctrl+N` / Otter `notif`: open Noctalia's notification history.
 
-Noctalia's notification daemon is disabled; internal shell toasts remain its own.
-After switching, check `systemctl --user status mako` and send a test with
-`notify-send "Mako" "Notifications are working"`. Test DND and recall too.
-If Noctalia still owns application notifications, check its saved settings for
-`notification.enable_daemon`, which must not override the declared `false`.
+After switching, check `systemctl --user status noctalia` and send a test with
+`notify-send "Noctalia" "Notifications are working"`. Test DND and history too.
+Mako should no longer be running. If notifications are missing, check
+`~/.local/state/noctalia/settings.toml` for a saved `notification.enable_daemon`
+override; it must not override the declared `true`. Saved Mako history is not migrated.
+
+Noctalia also owns app theming and night light again. Generated app theme files
+must remain writable; Home Manager installs the templates and theme includes,
+not the generated output. Run the desktop regression assertions with
+`nix eval --impure --json --file tests/noctalia-desktop.nix`.
 
 ## x86 Applications
 

@@ -3,7 +3,6 @@
 {
   imports = [
     ../../../home/scripts
-    ../../../home/desktop/nightlight.nix
     ../../../home/gaming
     ../../../home/media/lark.nix
   ];

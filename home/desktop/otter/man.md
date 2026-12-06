@@ -107,8 +107,8 @@ editing, not vi mode. Ctrl+C is copy, not the cancel shortcut.
                 if the theme toggle succeeds.
     wall        Randomise the wallpaper.
     lock        Lock the screen (desktop-lock).
-    dnd         Toggle do-not-disturb mode in mako.
-    notif       Recall the last notification (makoctl restore).
+    dnd         Toggle Noctalia do-not-disturb mode.
+    notif       Open Noctalia notification history.
 
 ### Power
 
