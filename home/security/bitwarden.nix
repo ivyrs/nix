@@ -1,15 +1,24 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  # With ivy.tui.dropGui, rbw (and rbw-pick) replace the desktop app.
+  desktop = !config.ivy.tui.dropGui;
+in
 {
   home.packages =
     (with pkgs; [
-      bitwarden-desktop
       bitwarden-cli
       rbw
     ])
+    ++ lib.optional desktop pkgs.bitwarden-desktop
     ++ [ (if pkgs.stdenv.hostPlatform.isDarwin then pkgs.pinentry-curses else pkgs.pinentry-gnome3) ];
 
   xdg.configFile."net.imput.helium/NativeMessagingHosts/com.8bit.bitwarden.json" =
-    lib.mkIf pkgs.stdenv.hostPlatform.isLinux
+    lib.mkIf (desktop && pkgs.stdenv.hostPlatform.isLinux)
       {
         text = builtins.toJSON {
           name = "com.8bit.bitwarden";

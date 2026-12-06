@@ -19,5 +19,6 @@
     ./security
     ./shell
     ./shell/tmux
+    ./tui
   ];
 }

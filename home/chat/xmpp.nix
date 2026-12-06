@@ -1,6 +1,9 @@
-{ pkgs, ... }: {
-  home.packages = with pkgs; [
-    gajim
-    profanity
-  ];
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  home.packages = [ pkgs.profanity ] ++ lib.optional (!config.ivy.tui.dropGui) pkgs.gajim;
 }
