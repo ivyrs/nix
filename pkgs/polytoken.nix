@@ -8,22 +8,24 @@ let
   releases = {
     aarch64-linux = {
       platform = "linux-arm64";
-      hash = "sha256-U29jGD+IoDmjx/dslUg9RK5ppv7Xgdc2XCNVkiP8ywc=";
+      hash = "sha256-GDGtsdEeC5JFZfsMbaOQH6OyK6m9OqHlAxIIrOkGBZw=";
     };
+
+    # TODO: FIX THIS I HAVE NOT UPDATED THESE HASHES
     x86_64-linux = {
       platform = "linux-amd64";
-      hash = "sha256-XUvZjBGQoMpaYt25fQHoXZMAdol93jLxxXxRuyD2zIg=";
+      hash = "sha256-yECoopmobcNos78rjpKcLfwI+RCH0ORLcCOJno4h1f0=";
     };
     aarch64-darwin = {
       platform = "macos-arm64";
-      hash = "sha256-hDikM57Cy2+dIMbTo1Ax27uk2oV+g3g0hOU8d2SCSic=";
+      hash = "sha256-UQ+W1sYkcuaWfyVk/dGd7/FkTLFve95G1chTAM6CEYY=";
     };
   };
   release = releases.${stdenvNoCC.hostPlatform.system};
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "polytoken";
-  version = "0.9.5";
+  version = "0.9.11";
 
   # Official stable-channel binaries; hashes from SHA256SUMS.linux/macos.
   src = fetchurl {
