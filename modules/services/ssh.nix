@@ -24,10 +24,13 @@
     };
   };
 
-  # Prefer post-quantum host keys. Hosts already pinned with a classical key in
-  # known_hosts keep using it until UpdateHostKeys learns the ML-DSA one.
+  # Prefer post-quantum host keys only for hosts whose ML-DSA key is pinned in
+  # known_hosts. Setting HostKeyAlgorithms turns off ssh's "prefer key types I
+  # already know" ordering, so doing it globally makes any host that starts
+  # offering ML-DSA look like a changed host key.
   programs.ssh.extraConfig = ''
-    HostKeyAlgorithms ^ssh-mldsa44-ed25519-cert,ssh-mldsa44-ed25519
+    Host tangled.org codeberg.org
+      HostKeyAlgorithms ^ssh-mldsa44-ed25519-cert,ssh-mldsa44-ed25519
 
     # Tangled accepts ML-DSA keys (2026-12-07). rbw's agent can't hold them, so
     # only offer the PQ key here; otherwise the agent's ed25519 keys win.
