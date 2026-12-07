@@ -81,6 +81,8 @@
     enable = true;
     steam.enable = true;
     wine.enable = true;
+    # Cap the VM so a game plus a Nix eval can't OOM the whole host.
+    memoryMiB = 6144;
   };
 
   hardware.bluetooth = {
