@@ -13,6 +13,7 @@
   ]
   ++ lib.optionals (!isDarwin) [
     ./niri
+    ./airpods.nix
     ./brightness.nix
     ./lock.nix
     ./notifications.nix
