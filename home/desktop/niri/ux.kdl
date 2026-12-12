@@ -3,6 +3,8 @@
 layout {
     gaps 16
     center-focused-column "never"
+    always-center-single-column
+    background-color "transparent"
 
     preset-column-widths {
         proportion 0.33333
@@ -39,7 +41,7 @@ layout {
 }
 
 layer-rule {
-    match namespace="^noctalia-backdrop"
+    match namespace="^bark-wallpaper"
     place-within-backdrop true
 }
 

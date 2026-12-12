@@ -120,15 +120,15 @@ description = "power menu"
 prefix = "power"
 cmd = "power-menu"
 
-[[modules]]
-description = "toggle light/dark"
-prefix = "theme"
-cmd = "noctalia msg theme-mode-toggle && noctalia msg wallpaper-random"
+# [[modules]]
+# description = "toggle light/dark"
+# prefix = "theme"
+# cmd = "noctalia msg theme-mode-toggle && noctalia msg wallpaper-random"
 
 [[modules]]
 description = "randomise wallpaper"
 prefix = "wall"
-cmd = "noctalia msg wallpaper-random"
+cmd = "bark msg wallpaper-next"
 
 [[modules]]
 description = "lock"

@@ -30,6 +30,22 @@
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
+    bark.url = "github:ivyrs/bark";
+
+    # Discord clients + Vencord config (we use its Vesktop support). Its own
+    # inputs are only for its dev/CI; the modules use our pkgs.
+    nixcord = {
+      url = "github:4evy/nixcord";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        nixpkgs-packages.follows = "nixpkgs-unstable";
+        nixpkgs-ci.follows = "nixpkgs-unstable";
+        home-manager.follows = "home-manager";
+        nix-darwin.follows = "nix-darwin";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
+
     # Helium browser (prebuilt upstream Linux release, repackaged for Nix)
     helium-browser = {
       url = "github:oxcl/nix-flake-helium-browser";
@@ -37,7 +53,6 @@
     };
 
     albedo.url = "git+https://tangled.org/okami.mom/albedo";
-    hermes-agent.url = "github:NousResearch/hermes-agent";
 
     # Tangled CLI (gh analogue)
     tg = {
@@ -46,8 +61,6 @@
     };
 
     lark.url = "git+https://tangled.org/ivyro.se/lark";
-
-    # nokkvi.url = "github:f-o-o-g-s/nokkvi";
 
     nvf.url = "github:NotAShelf/nvf/v26.07";
 

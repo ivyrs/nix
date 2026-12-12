@@ -17,10 +17,11 @@
     ./brightness.nix
     ./lock.nix
     ./notifications.nix
-    ./noctalia
+    # ./noctalia
     ./helium.nix
     ./otter
     ./vicinae.nix
     ./fsel
+    ./bark.nix
   ];
 }

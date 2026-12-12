@@ -1,42 +1,22 @@
 binds {
+    // ── session ───────────────────────────────────────────────
     Mod+Shift+Slash { show-hotkey-overlay; }
-
-    Mod+return hotkey-overlay-title="open terminal" { spawn "ghostty"; }
-    // focus-or-spawn (den.aspects.niri, modules/aspects/desktop/niri/default.nix)
-    // raises the app's existing window instead of opening a duplicate.
-    // ghostty's app-id must be dotted reverse-DNS (GTK GApplication ID
-    // requirement) or it silently falls back to the com.mitchellh.ghostty
-    // default and this class-based match won't distinguish the window.
-    Mod+E hotkey-overlay-title="open file manager" { spawn "focus-or-spawn" "rs.ivy.yazi" "ghostty" "--class=rs.ivy.yazi" "-e" "yazi"; }
-    Mod+O hotkey-overlay-title="open obsidian" { spawn "focus-or-spawn" "md.Obsidian" "obsidian"; }
     Super+Alt+L hotkey-overlay-title="lock screen" { spawn "desktop-lock"; }
+    Mod+Shift+E hotkey-overlay-title="open power menu" { spawn "power-menu"; }
+    Mod+Shift+P { power-off-monitors; }
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
-    Mod+N hotkey-overlay-title="open control center" { spawn-sh "noctalia msg panel-toggle control-center"; }
-    Mod+Tab hotkey-overlay-title="open window switcher" { spawn-sh "noctalia msg window-switcher"; }
-    Mod+Shift+N hotkey-overlay-title="toggle do not disturb" { spawn "noctalia" "msg" "notification-dnd-toggle"; }
-    Mod+BackSpace hotkey-overlay-title="dismiss active notifications" { spawn "noctalia" "msg" "notification-clear-active"; }
-    Mod+Shift+BackSpace hotkey-overlay-title="dismiss all notifications" { spawn "noctalia" "msg" "notification-clear-active"; }
-    Mod+Ctrl+N hotkey-overlay-title="open notification history" { spawn "noctalia" "msg" "panel-open" "control-center" "notifications"; }
-
-    // ── launchers ─────────────────────────────────────────────
-    Mod+Slash hotkey-overlay-title="open command center" {
-        spawn "otter-prompt";
-    }
-    Mod+D repeat=false hotkey-overlay-title="open Vicinae" {
-        spawn "vicinae" "toggle";
-    }
-
+    // ── apps & launchers ──────────────────────────────────────
+    Mod+Return hotkey-overlay-title="open terminal" { spawn "ghostty"; }
+    Mod+E hotkey-overlay-title="open file manager" { spawn "focus-or-spawn" "rs.ivy.yazi" "ghostty" "--class=rs.ivy.yazi" "-e" "yazi"; }
+    Mod+D repeat=false hotkey-overlay-title="open Vicinae" { spawn "vicinae" "toggle"; }
+    Mod+Slash repeat=false hotkey-overlay-title="open command center" { spawn "otter-prompt"; }
     Mod+Ctrl+V hotkey-overlay-title="open clipboard history" { spawn "fsel-clipboard"; }
 
-    // ── workspaces ────────────────────────────────────────────
-    Mod+Grave hotkey-overlay-title="Toggle scratch workspace" { spawn "scratch-toggle"; }
-    Mod+Shift+Grave { move-window-to-workspace "scratch"; }
-    Alt+Tab { spawn-sh "noctalia msg window-switcher hold"; }
-
-    // ── Noctalia ──────────────────────────────────────────────
-    Mod+Shift+T hotkey-overlay-title="Toggle light/dark" { spawn-sh "noctalia msg theme-mode-toggle"; }
-    Print { spawn-sh "noctalia msg screenshot-region"; }
-    Shift+Print { spawn-sh "noctalia msg screenshot-fullscreen"; }
+    // ── shell ─────────────────────────────────────────────────
+    Mod+N hotkey-overlay-title="open control center" { spawn-sh "bark msg control-centre"; }
+    Mod+Shift+N hotkey-overlay-title="toggle do not disturb" { spawn "bark" "msg" "dnd"; }
+    Mod+Shift+S { screenshot; }
 
     // ── media ─────────────────────────────────────────────────
     // Prefer music apps; fall back to other MPRIS players except Firefox.
@@ -45,87 +25,98 @@ binds {
     XF86AudioNext  allow-when-locked=true { spawn "playerctl" "--player=musikcube,ncspot,feishin,%any" "--ignore-player=firefox" "next"; }
     XF86AudioPrev  allow-when-locked=true { spawn "playerctl" "--player=musikcube,ncspot,feishin,%any" "--ignore-player=firefox" "previous"; }
 
-    // ── volume / brightness ───────────────────────────────────
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    // ── volume & brightness ───────────────────────────────────
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86AudioMute         allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
     XF86MonBrightnessUp   allow-when-locked=true { spawn "desktop-brightness" "screen" "up"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "desktop-brightness" "screen" "down"; }
-
-    XF86KbdBrightnessUp allow-when-locked=true { spawn "desktop-brightness" "keyboard" "up"; }
+    XF86KbdBrightnessUp   allow-when-locked=true { spawn "desktop-brightness" "keyboard" "up"; }
     XF86KbdBrightnessDown allow-when-locked=true { spawn "desktop-brightness" "keyboard" "down"; }
 
-    Mod+Space repeat=false { toggle-overview; }
-
+    // ── windows ───────────────────────────────────────────────
     Mod+Q repeat=false { close-window; }
+    Mod+Space repeat=false { toggle-overview; }
+    Mod+V       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+W       { toggle-column-tabbed-display; }
 
-    Mod+Left  { focus-column-left; }
-    Mod+Down  { focus-window-down; }
-    Mod+Up    { focus-window-up; }
-    Mod+Right { focus-column-right; }
-    Mod+H     { focus-column-left; }
-    Mod+J     { focus-window-down; }
-    Mod+K     { focus-window-up; }
-    Mod+L     { focus-column-right; }
+    // ── focus & move (hjkl) ───────────────────────────────────
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+L { focus-column-right; }
 
-    Mod+Ctrl+Left  { move-column-left; }
-    Mod+Ctrl+Down  { move-window-down; }
-    Mod+Ctrl+Up    { move-window-up; }
-    Mod+Ctrl+Right { move-column-right; }
-    Mod+Ctrl+H     { move-column-left; }
-    Mod+Ctrl+J     { move-window-down; }
-    Mod+Ctrl+K     { move-window-up; }
-    Mod+Ctrl+L     { move-column-right; }
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+J { move-window-down; }
+    Mod+Ctrl+K { move-window-up; }
+    Mod+Ctrl+L { move-column-right; }
 
-    Mod+Home { focus-column-first; }
-    Mod+End  { focus-column-last; }
-    Mod+Ctrl+Home { move-column-to-first; }
-    Mod+Ctrl+End  { move-column-to-last; }
+    // ── monitors ──────────────────────────────────────────────
+    Mod+Shift+H { focus-monitor-left; }
+    Mod+Shift+J { focus-monitor-down; }
+    Mod+Shift+K { focus-monitor-up; }
+    Mod+Shift+L { focus-monitor-right; }
 
-    Mod+Shift+Left  { focus-monitor-left; }
-    Mod+Shift+Down  { focus-monitor-down; }
-    Mod+Shift+Up    { focus-monitor-up; }
-    Mod+Shift+Right { focus-monitor-right; }
-    Mod+Shift+H     { focus-monitor-left; }
-    Mod+Shift+J     { focus-monitor-down; }
-    Mod+Shift+K     { focus-monitor-up; }
-    Mod+Shift+L     { focus-monitor-right; }
+    Mod+Shift+Ctrl+H { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L { move-column-to-monitor-right; }
 
-    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
-    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
-    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
-    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
-    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
-    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
-    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
-    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
-
-    // Alternatively, there are commands to move just a single window:
-    // Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }
-    // ...
-
-    // And you can also move a whole workspace to another monitor:
-    // Mod+Shift+Ctrl+Left  { move-workspace-to-monitor-left; }
-    // ...
-
-    Mod+U      { focus-workspace-down; }
-    Mod+I      { focus-workspace-up; }
-    Mod+Ctrl+U { move-column-to-workspace-down; }
-    Mod+Ctrl+I { move-column-to-workspace-up; }
-
-    // Alternatively, there are commands to move just a single window:
-    // Mod+Ctrl+U { move-window-to-workspace-down; }
-    // ...
-
+    // ── workspaces ────────────────────────────────────────────
+    Mod+U       { focus-workspace-down; }
+    Mod+I       { focus-workspace-up; }
+    Mod+Ctrl+U  { move-column-to-workspace-down; }
+    Mod+Ctrl+I  { move-column-to-workspace-up; }
     Mod+Shift+U { move-workspace-down; }
     Mod+Shift+I { move-workspace-up; }
 
-    // You can bind mouse wheel scroll ticks using the following syntax.
-    // These binds will change direction based on the natural-scroll setting.
-    //
-    // To avoid scrolling through workspaces really fast, you can use
-    // the cooldown-ms property. The bind will be rate-limited to this value.
-    // You can set a cooldown on any bind, but it's most useful for the wheel.
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+    // ── columns ───────────────────────────────────────────────
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Comma        { consume-window-into-column; }
+    Mod+Period       { expel-window-from-column; }
+
+    Mod+C      { center-column; }
+    Mod+Ctrl+C { center-visible-columns; }
+
+    // ── sizing ────────────────────────────────────────────────
+    Mod+R       { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+Minus   { set-column-width "-10%"; }
+    Mod+Equal   { set-column-width "+10%"; }
+    Mod+Ctrl+F  { expand-column-to-available-width; }
+
+    Mod+Ctrl+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R       { reset-window-height; }
+    Mod+Shift+Minus  { set-window-height "-10%"; }
+    Mod+Shift+Equal  { set-window-height "+10%"; }
+
+    Mod+F       { maximize-column; }
+    Mod+M       { maximize-window-to-edges; }
+    Mod+Shift+F { fullscreen-window; }
+
+    // ── mouse wheel ───────────────────────────────────────────
     Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
     Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
@@ -140,67 +131,4 @@ binds {
     Mod+Shift+WheelScrollUp        { focus-column-left; }
     Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
     Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
-
-    Mod+1 { focus-workspace 1; }
-    Mod+2 { focus-workspace 2; }
-    Mod+3 { focus-workspace 3; }
-    Mod+4 { focus-workspace 4; }
-    Mod+5 { focus-workspace 5; }
-    Mod+6 { focus-workspace 6; }
-    Mod+7 { focus-workspace 7; }
-    Mod+8 { focus-workspace 8; }
-    Mod+9 { focus-workspace 9; }
-    Mod+Ctrl+1 { move-column-to-workspace 1; }
-    Mod+Ctrl+2 { move-column-to-workspace 2; }
-    Mod+Ctrl+3 { move-column-to-workspace 3; }
-    Mod+Ctrl+4 { move-column-to-workspace 4; }
-    Mod+Ctrl+5 { move-column-to-workspace 5; }
-    Mod+Ctrl+6 { move-column-to-workspace 6; }
-    Mod+Ctrl+7 { move-column-to-workspace 7; }
-    Mod+Ctrl+8 { move-column-to-workspace 8; }
-    Mod+Ctrl+9 { move-column-to-workspace 9; }
-
-    Mod+BracketLeft  { consume-or-expel-window-left; }
-    Mod+BracketRight { consume-or-expel-window-right; }
-
-    Mod+Comma  { consume-window-into-column; }
-    Mod+Period { expel-window-from-column; }
-
-    Mod+R { switch-preset-column-width; }
-    Mod+Shift+R { switch-preset-column-width-back; }
-
-    Mod+Ctrl+Shift+R { switch-preset-window-height; }
-    Mod+Ctrl+R { reset-window-height; }
-
-    Mod+F { maximize-column; }
-    Mod+Shift+F { fullscreen-window; }
-
-    Mod+M { maximize-window-to-edges; }
-
-    Mod+Ctrl+F { expand-column-to-available-width; }
-
-    Mod+C { center-column; }
-    Mod+Ctrl+C { center-visible-columns; }
-
-    Mod+Minus { set-column-width "-10%"; }
-    Mod+Equal { set-column-width "+10%"; }
-
-    Mod+Shift+Minus { set-window-height "-10%"; }
-    Mod+Shift+Equal { set-window-height "+10%"; }
-
-    Mod+V       { toggle-window-floating; }
-    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
-
-    Mod+W { toggle-column-tabbed-display; }
-
-    Mod+Shift+S { spawn-sh "noctalia msg screenshot-region"; }
-    Mod+Shift+1 { spawn-sh "noctalia msg screenshot-region"; }
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
-
-    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
-
-    Mod+Shift+E hotkey-overlay-title="open power menu" { spawn "power-menu"; }
-
-    Mod+Shift+P { power-off-monitors; }
 }
